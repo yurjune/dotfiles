@@ -6,6 +6,7 @@ local englishInputSource = "com.apple.keylayout.ABC"
 local ghosttyBundleID = "com.mitchellh.ghostty"
 local eventTypes = hs.eventtap.event.types
 local spaceKeyCode = hs.keycodes.map.space
+local prefixKeyCode = hs.keycodes.map.s -- herdr prefix (Ctrl+S)
 
 local savedInputSource = nil
 
@@ -59,8 +60,10 @@ _G.ghosttyCtrlInputSourceEventTap = hs.eventtap.new({ eventTypes.flagsChanged, e
 	elseif flags.cmd or flags.alt then
 		cancelRestore()
 	elseif event:getType() == eventTypes.keyDown then
-		-- Let macOS handle its Ctrl+Space input-source shortcut.
-		if event:getKeyCode() == spaceKeyCode then
+		-- Let macOS handle its Ctrl+Space input-source shortcut, and let herdr
+		-- switch the input source for its Ctrl+S prefix.
+		local keyCode = event:getKeyCode()
+		if keyCode == spaceKeyCode or keyCode == prefixKeyCode then
 			finishCtrlShortcut()
 		else
 			beginCtrlShortcut()
