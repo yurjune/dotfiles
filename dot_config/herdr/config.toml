@@ -23,5 +23,8 @@ status_indicators = "symbols"
 [ui.toast]
 delivery = "system"
 
+[ui.sound]
+enabled = false
+
 [experimental]
 switch_ascii_input_source_in_prefix = true
