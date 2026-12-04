@@ -9,6 +9,7 @@ local spaceKeyCode = hs.keycodes.map.space
 local prefixKeyCode = hs.keycodes.map.s -- herdr prefix (Ctrl+S)
 
 local savedInputSource = nil
+local M = {}
 
 local function isGhosttyFocused()
 	local focusedApp = hs.application.frontmostApplication()
@@ -47,6 +48,13 @@ local function cancelRestore()
 	savedInputSource = nil
 end
 
+function M.switchToEnglish()
+	if isGhosttyFocused() then
+		cancelRestore()
+		switchSource(englishInputSource)
+	end
+end
+
 if _G.ghosttyCtrlInputSourceEventTap then
 	_G.ghosttyCtrlInputSourceEventTap:stop()
 	_G.ghosttyCtrlInputSourceEventTap = nil
@@ -74,3 +82,5 @@ _G.ghosttyCtrlInputSourceEventTap = hs.eventtap.new({ eventTypes.flagsChanged, e
 end)
 
 _G.ghosttyCtrlInputSourceEventTap:start()
+
+return M

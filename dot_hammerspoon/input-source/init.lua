@@ -1,0 +1,5 @@
+require("input-source.app-focus")
+require("input-source.ghostty-control")
+require("input-source.ghostty-hotkey")
+require("input-source.herdr")
+require("input-source.nvim")
