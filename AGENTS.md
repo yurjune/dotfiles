@@ -2,7 +2,7 @@
 
 ## General
 
-Do not modify README.md.
+Do not modify the repository-root `README.md`.
 
 ## Commit Message Convention
 
