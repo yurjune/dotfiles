@@ -11,10 +11,9 @@ Neovim이 전환 시점을 정하고 `hs -c`로 요청을 보내면 Hammerspoon�
 지정된 앱으로 포커스가 옮겨오면 영어 입력 소스로 전환해 앱에 들어갈 때의 입력 상태를 맞춥니다.
 전환 기준은 macOS 앱의 활성화입니다.
 
-## [ghostty-hotkey.lua](ghostty-hotkey.lua)
+## [ghostty-tab.lua](ghostty-tab.lua)
 
-Ghostty에서 지정된 단축키를 사용하면 영어 입력 소스로 전환하면서 키 입력을 Ghostty에 그대로 전달합니다.
-단축키를 뗀 뒤에도 영어가 유지됩니다.
+Ghostty에서 키보드나 마우스로 같은 창의 다른 탭을 선택하면 영어 입력 소스(ABC)로 전환합니다.
 
 ## [ghostty-control.lua](ghostty-control.lua)
 
