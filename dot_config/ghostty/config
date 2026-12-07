@@ -49,6 +49,9 @@ keybind = ctrl+space=ignore
 # for scroll
 keybind = shift+page_up=scroll_page_up
 keybind = shift+page_down=scroll_page_down
+# half of the default wheel scroll distance (default: precision:1,discrete:3)
+# precision: trackpad/Magic Mouse, discrete: notched mouse wheel
+mouse-scroll-multiplier = precision:0.5,discrete:1.5
 
 keybind = shift+enter=text:\n
 
