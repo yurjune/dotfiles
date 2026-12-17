@@ -40,8 +40,6 @@ if [[ $TERM == xterm-ghostty ]]; then
   alias sshs="sshs --sort-fancy --template 'ghostty +ssh -- \"{{{name}}}\"'"
 fi
 
-alias brewdump="brew bundle dump --force --file=~/.Brewfile"
-
 # TMUX
 alias tml="tmux ls"
 alias tmn="tmux new -s"
