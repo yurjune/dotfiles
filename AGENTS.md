@@ -25,4 +25,4 @@ Do not force, merge, or roll back the changes. Report the situation and wait for
 
 - When a skill is added to or removed from `~/github/my-skills/skills`, sync its symlinks in `dot_agents/skills` and `dot_claude/skills`.
 - Third-party skills are installed per machine with `npx skills` and are not tracked in this repository.
-  Use the `syncing-skills` skill to add or remove them.
+  Use the `managing-installed-apps` skill to add or remove them.
