@@ -2,7 +2,6 @@
 
 local englishInputSource = "ABC"
 local targetApps = {
-	"com.todesktop.230313mzl4w4u92", -- Cursor
 	"com.microsoft.VSCode", -- VSCode
 	"com.mitchellh.ghostty", -- Ghostty
 	"com.neovide.neovide", -- Neovide
