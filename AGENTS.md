@@ -26,3 +26,9 @@ Do not force, merge, or roll back the changes. Report the situation and wait for
 - When a skill is added to or removed from `~/github/my-skills/skills`, sync its symlinks in `dot_agents/skills` and `dot_claude/skills`.
 - Third-party skills are installed per machine with `npx skills` and are not tracked in this repository.
   Use the `managing-installed-apps` skill to add or remove them.
+
+### Aside
+
+- Aside reads account skills from `~/.aside/u/0/skills/user`, which `dot_aside/u/0/skills/symlink_user.tmpl` links to
+  `~/.agents/skills` as a whole. Skills added to `~/.agents/skills` appear in Aside without extra steps.
+  - Skills created from Aside are saved in `~/.agents/skills` and are visible to other agents as well.
