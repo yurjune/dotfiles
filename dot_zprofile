@@ -12,6 +12,11 @@ export PATH="$HOMEBREW_PREFIX/bin:$HOMEBREW_PREFIX/sbin:$PATH"
 export PATH="$PATH:$HOME/.cargo/bin"
 export PATH="$PATH:$HOME/go/bin"
 
+# nvm's default Node for shells that do not load nvm from .zshrc (agents, scripts).
+_nvm_default_bin="$HOME/.nvm/versions/node/v$(cat "$HOME/.nvm/alias/default" 2>/dev/null)/bin"
+[[ -d "$_nvm_default_bin" ]] && export PATH="$_nvm_default_bin:$PATH"
+unset _nvm_default_bin
+
 # LLVM
 export PATH="$HOMEBREW_PREFIX/opt/llvm/bin:$PATH"
 export LDFLAGS="-L$HOMEBREW_PREFIX/opt/llvm/lib"
