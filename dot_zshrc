@@ -66,6 +66,7 @@ alias cdh="cd ~/obsidian/life-notes"
 alias cdw="cd ~/obsidian/work-notes"
 alias cdb="cd ~/obsidian/business-notes"
 alias cdg="cd ~/github"
+alias cds="cd ~/github/my-skills"
 
 alias codex="command codex --dangerously-bypass-approvals-and-sandbox"
 alias claude="command claude --dangerously-skip-permissions"
