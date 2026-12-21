@@ -1,5 +1,7 @@
 [merge]
 	ff = false
+[pull]
+	ff = only
 [push]
 	autoSetupRemote = true
 [core]
