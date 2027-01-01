@@ -1,13 +1,7 @@
 ## Homebrew (macOS only)
 # HOMEBREW_PREFIX stays unset on Linux, and the checks below and in .zshrc rely on that.
 if [[ "$OSTYPE" == darwin* ]]; then
-  [[ "$(uname -m)" == "arm64" ]] && IS_INTEL=false || IS_INTEL=true
-
-  if [[ "$IS_INTEL" == "true" ]]; then
-    export HOMEBREW_PREFIX="/usr/local"
-  else
-    export HOMEBREW_PREFIX="/opt/homebrew"
-  fi
+  export HOMEBREW_PREFIX="/opt/homebrew"
   export PATH="$HOMEBREW_PREFIX/bin:$HOMEBREW_PREFIX/sbin:$PATH"
 fi
 
