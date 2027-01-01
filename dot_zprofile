@@ -1,12 +1,15 @@
-## Homebrew
-[[ "$(uname -m)" == "arm64" ]] && IS_INTEL=false || IS_INTEL=true
+## Homebrew (macOS only)
+# HOMEBREW_PREFIX stays unset on Linux, and the checks below and in .zshrc rely on that.
+if [[ "$OSTYPE" == darwin* ]]; then
+  [[ "$(uname -m)" == "arm64" ]] && IS_INTEL=false || IS_INTEL=true
 
-if [[ "$IS_INTEL" == "true" ]]; then
-  export HOMEBREW_PREFIX="/usr/local"
-else
-  export HOMEBREW_PREFIX="/opt/homebrew"
+  if [[ "$IS_INTEL" == "true" ]]; then
+    export HOMEBREW_PREFIX="/usr/local"
+  else
+    export HOMEBREW_PREFIX="/opt/homebrew"
+  fi
+  export PATH="$HOMEBREW_PREFIX/bin:$HOMEBREW_PREFIX/sbin:$PATH"
 fi
-export PATH="$HOMEBREW_PREFIX/bin:$HOMEBREW_PREFIX/sbin:$PATH"
 
 ## ---- ENV ----
 export PATH="$PATH:$HOME/.cargo/bin"
@@ -17,11 +20,13 @@ _nvm_default_bin="$HOME/.nvm/versions/node/v$(cat "$HOME/.nvm/alias/default" 2>/
 [[ -d "$_nvm_default_bin" ]] && export PATH="$_nvm_default_bin:$PATH"
 unset _nvm_default_bin
 
-# LLVM
-export PATH="$HOMEBREW_PREFIX/opt/llvm/bin:$PATH"
-export LDFLAGS="-L$HOMEBREW_PREFIX/opt/llvm/lib"
-export CPPFLAGS="-I$HOMEBREW_PREFIX/opt/llvm/include"
-export CMAKE_PREFIX_PATH="$HOMEBREW_PREFIX/opt/llvm"
+# LLVM from Homebrew
+if [[ -n "$HOMEBREW_PREFIX" ]]; then
+  export PATH="$HOMEBREW_PREFIX/opt/llvm/bin:$PATH"
+  export LDFLAGS="-L$HOMEBREW_PREFIX/opt/llvm/lib"
+  export CPPFLAGS="-I$HOMEBREW_PREFIX/opt/llvm/include"
+  export CMAKE_PREFIX_PATH="$HOMEBREW_PREFIX/opt/llvm"
+fi
 
 # Prefer uv-managed Python executables.
 export PATH="$HOME/.local/bin:$PATH"

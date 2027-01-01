@@ -9,4 +9,7 @@ README.md
 !.gitignore_global
 !.tmux.conf
 !.vimrc
+!.zprofile
+!.zsh
+!.zshrc
 {{ end }}
