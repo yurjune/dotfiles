@@ -30,15 +30,45 @@ set background=dark
 silent! colorscheme habamax
 
 " ---- KEYMAPS ----
-" Terminals send Alt as an Esc prefix, so register the keys explicitly.
-execute "set <M-s>=\es"
-execute "set <M-a>=\ea"
+" Terminals send Alt+key as Esc followed by the key, so register each one.
+" In Insert mode, leave it before running the mapping. Otherwise Vim types characters such as è.
+for s:key in ["s", "a", "h", "j", "k", "l"]
+  execute "set <M-" . s:key . ">=\e" . s:key
+  execute "imap <M-" . s:key . "> <Esc><M-" . s:key . ">"
+endfor
+
+" Ghostty on the Mac sends Cmd+s and Cmd+a as Alt+s and Alt+a.
 nnoremap <M-s> <Cmd>w<CR>
 nnoremap <M-a> ggVG
 
 nnoremap <C-q> <C-^>
 nnoremap ' `
 nnoremap <leader>nn <Cmd>nohlsearch<CR>
+
+" ---- PANE NAVIGATION ----
+" Alt+h/j/k/l moves between Vim splits. At the edge, it moves on to the next tmux pane.
+" This replaces smart-splits.nvim, which only works in Neovim.
+"
+" How the keys get here:
+" 1. Ghostty on the Mac sends Cmd+h/j/k/l as Alt+h/j/k/l.
+" 2. tmux forwards them to Vim while Vim runs in the pane (see is_vim in .tmux.conf).
+function! s:MovePane(vim_direction, tmux_direction) abort
+  let previous = winnr()
+  execute "wincmd " . a:vim_direction
+  " The window did not change, so this is the edge of Vim.
+  if winnr() == previous && !empty($TMUX)
+    call system("tmux select-pane -" . a:tmux_direction)
+  endif
+endfunction
+
+nnoremap <M-h> <Cmd>call <SID>MovePane("h", "L")<CR>
+nnoremap <M-j> <Cmd>call <SID>MovePane("j", "D")<CR>
+nnoremap <M-k> <Cmd>call <SID>MovePane("k", "U")<CR>
+nnoremap <M-l> <Cmd>call <SID>MovePane("l", "R")<CR>
+
+" Alt keys start with Esc, so Vim waits this long (ms) to tell Esc then j from Alt+j.
+" Keep it short, or typing j right after Esc would switch panes.
+set ttimeoutlen=50
 
 " ---- AUTOCMDS ----
 " Copy yanked text to the local clipboard over SSH (OSC 52).
