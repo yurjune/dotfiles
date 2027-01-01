@@ -6,6 +6,7 @@ Do not modify the repository-root `README.md`.
 
 ## Commit Message Convention
 
+- Write commit messages in English, even when the conversation or the changed files are in Korean.
 - Prefer commit subjects in the form `<scope>: <summary>` (e.g. `zshrc: add alias`).
 - Do not add `Co-authored-by`, AI attribution, or similar trailers unless the user explicitly requests them.
 
