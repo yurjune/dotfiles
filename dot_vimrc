@@ -1,0 +1,65 @@
+" Minimal plugin-free Vim config, based on the Neovim config.
+
+" Vim skips its defaults when ~/.vimrc exists, so load them first.
+" A system vimrc may also set skip_defaults_vim, which would turn this into a no-op.
+unlet! skip_defaults_vim
+source $VIMRUNTIME/defaults.vim
+
+let mapleader = " "
+
+" ---- OPTIONS ----
+set number relativenumber
+set cursorline
+set nowrap
+set scrolloff=2
+set laststatus=2
+set list
+set listchars=tab:>·,leadmultispace:·\ ,trail:·,extends:>,precedes:<
+
+set tabstop=2 shiftwidth=2 expandtab autoindent
+
+set hlsearch ignorecase
+set splitright splitbelow
+
+set hidden autoread
+set noswapfile
+call mkdir($HOME . "/.vim/undo", "p", 0700)
+set undofile undodir=~/.vim/undo
+
+set background=dark
+silent! colorscheme habamax
+
+" ---- KEYMAPS ----
+" Terminals send Alt as an Esc prefix, so register the keys explicitly.
+execute "set <M-s>=\es"
+execute "set <M-a>=\ea"
+nnoremap <M-s> <Cmd>w<CR>
+nnoremap <M-a> ggVG
+
+nnoremap <C-q> <C-^>
+nnoremap ' `
+nnoremap <leader>nn <Cmd>nohlsearch<CR>
+
+" ---- AUTOCMDS ----
+" Copy yanked text to the local clipboard over SSH (OSC 52).
+function! s:CopyOverSsh() abort
+  if v:event.operator !=# "y" || v:event.regname ==# "_"
+    return
+  endif
+  let text = join(v:event.regcontents, "\n") . (v:event.regtype ==# "V" ? "\n" : "")
+  let seq = "\e]52;c;" . system("base64 | tr -d '\\n'", text) . "\x07"
+  " tmux forwards the sequence only when it is wrapped (allow-passthrough).
+  if !empty($TMUX)
+    let seq = "\ePtmux;" . substitute(seq, "\e", "\e\e", "g") . "\e\\"
+  endif
+  call echoraw(seq)
+endfunction
+
+augroup vimrc
+  autocmd!
+  " Continue comments with Enter, but not with o or O.
+  autocmd FileType * setlocal formatoptions+=r formatoptions-=o
+  if !empty($SSH_CONNECTION)
+    autocmd TextYankPost * call s:CopyOverSsh()
+  endif
+augroup END
